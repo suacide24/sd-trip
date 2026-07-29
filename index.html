@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramon's SD Birthday Weekend</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #f6f5f1; color: #23201b; line-height: 1.5;
+  padding: 22px 14px 60px;
+}
+.wrap { max-width: 780px; margin: 0 auto; }
+header.top { text-align: center; margin-bottom: 6px; }
+header.top h1 { font-size: 25px; letter-spacing: -0.4px; }
+header.top .sub { color: #7a736a; font-size: 13.5px; margin-top: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 15px 0 8px; }
+.tag { font-size: 11.5px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+.t-anchor { background: #e9dfff; color: #5b3fa0; }
+.t-friends { background: #d9edff; color: #1f6aa8; }
+.t-room { background: #ffe6d1; color: #b5620d; }
+.t-quiet { background: #e2e8e0; color: #4a5a48; }
+.legend .tag::before { content: "\25CF  "; }
+.controls { text-align:center; margin: 8px 0 18px; }
+.controls button {
+  font-size: 12px; font-weight:600; color:#6b5f49; background:#fff;
+  border:1px solid #e4ddd0; border-radius: 8px; padding: 5px 12px; cursor:pointer; margin:0 3px;
+}
+.controls button:hover { background:#f3eee4; }
+.glance { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px 0 22px; }
+.gcol { background:#fff; border:1px solid #ece7df; border-radius:12px; padding:12px 13px 10px; }
+.gcol h4 { font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px; color:#8a6a1f; margin-bottom:8px; }
+.grow { display:flex; gap:8px; font-size:12.5px; padding:2px 0; }
+.grow .gt { color:#a2531b; font-weight:700; min-width:46px; flex-shrink:0; }
+.grow .gl { color:#4a463f; }
+@media (max-width:560px){ .glance{ grid-template-columns:1fr; } }
+.day {
+  background: #fff; border: 1px solid #ece7df; border-radius: 14px;
+  margin-bottom: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.day > summary {
+  list-style: none; cursor: pointer; padding: 15px 18px;
+  display: flex; align-items: baseline; gap: 12px;
+}
+.day > summary::-webkit-details-marker { display: none; }
+.day > summary::before {
+  content: "\203A"; font-size: 21px; color: #b3a89a;
+  transition: transform 0.15s ease; line-height: 1;
+}
+.day[open] > summary::before { transform: rotate(90deg); }
+.day .dl { font-size: 11.5px; font-weight: 700; color: #9a8f80; text-transform: uppercase; letter-spacing: 0.6px; }
+.day .dt { font-size: 17.5px; font-weight: 700; }
+.day .dmeta { font-size: 12.5px; color: #8a8172; margin-left: auto; text-align: right; }
+.day .body { padding: 0 18px 16px 18px; }
+.slot { border-left: 3px solid #e6dccb; padding: 7px 0 7px 14px; margin: 3px 0; }
+.slot .when { font-size: 11.5px; font-weight: 700; color: #a2531b; letter-spacing:0.2px; }
+.slot .what { font-weight: 650; margin: 1px 0 2px; font-size: 15px; }
+.slot .desc { font-size: 13.5px; color: #5f584d; }
+.slot.anchor { border-left-color: #a884f5; }
+.slot.anchor .when { color: #6b46c1; }
+.opt {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  color: #8a8172; background:#f0ece3; padding: 1px 7px; border-radius: 5px;
+  margin-left: 6px; vertical-align: middle;
+}
+.opt.room { background:#ffe6d1; color:#b5620d; }
+.opt.anch { background:#e9dfff; color:#6b46c1; }
+.note {
+  background: #fbf7ef; border: 1px solid #f0e6d2; border-radius: 10px;
+  padding: 11px 14px; font-size: 13px; color: #6b5f49; margin: 16px 0;
+}
+.note b { color: #8a6a1f; }
+h3.sec { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.7px; color: #9a8f80; margin: 24px 0 10px; }
+.ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.idea { background:#fff; border:1px solid #ece7df; border-radius:10px; padding:10px 12px; }
+.idea .h { font-weight: 700; font-size: 13.5px; }
+.idea .d { font-size: 12px; color:#6f675b; margin-top:2px; }
+.idea .c { font-size:10.5px; color:#2e8b57; font-weight:700; margin-top:5px; }
+.contacts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.contact { background:#fff; border:1px solid #ece7df; border-radius:10px; padding:10px 12px; font-size:12.5px; }
+.contact .h { font-weight:700; }
+.contact .d { color:#6f675b; margin-top:2px; }
+footer { text-align:center; font-size:12px; color:#a49a8b; margin-top:26px; }
+@media (max-width: 560px){ .ideas, .contacts{ grid-template-columns:1fr; } .day .dmeta{ display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>🌴 Ramon's Birthday Weekend</h1>
+    <div class="sub">San Diego · Fri Jul 31 – Mon Aug 3, 2026</div>
+  </header>
+
+  <h3 class="sec" style="margin-top:12px;">At a glance</h3>
+  <div class="glance">
+    <div class="gcol">
+      <h4>Sat · Coast Day</h4>
+      <div class="grow"><span class="gt">6:45a</span><span class="gl">Breakfast</span></div>
+      <div class="grow"><span class="gt">7:30a</span><span class="gl">Torrey Pines hike</span></div>
+      <div class="grow"><span class="gt">11a</span><span class="gl">Gliderport</span></div>
+      <div class="grow"><span class="gt">12:30p</span><span class="gl">DJK KBBQ (lunch)</span></div>
+      <div class="grow"><span class="gt">2:30p</span><span class="gl">Kate Sessions / rest</span></div>
+      <div class="grow"><span class="gt">6:45p</span><span class="gl">Sunset Cliffs</span></div>
+      <div class="grow"><span class="gt">8:15p</span><span class="gl">Light dinner</span></div>
+      <div class="grow"><span class="gt">9:15p</span><span class="gl">Switch (opt)</span></div>
+    </div>
+    <div class="gcol">
+      <h4>Sun · Volleyball + La Jolla</h4>
+      <div class="grow"><span class="gt">9a</span><span class="gl">Volleyball + swim</span></div>
+      <div class="grow"><span class="gt">12:30p</span><span class="gl">Lunch / market</span></div>
+      <div class="grow"><span class="gt">1:30p</span><span class="gl">Switch time</span></div>
+      <div class="grow"><span class="gt">4p</span><span class="gl">La Jolla Cove</span></div>
+      <div class="grow"><span class="gt">6:30p</span><span class="gl">Sunset + dinner</span></div>
+      <div class="grow"><span class="gt">eve</span><span class="gl">Night out (opt)</span></div>
+      <div class="grow"><span class="gt">late</span><span class="gl">Hotel check-in</span></div>
+    </div>
+    <div class="gcol">
+      <h4>Mon · Birthday + Departure</h4>
+      <div class="grow"><span class="gt">9a</span><span class="gl">Check out</span></div>
+      <div class="grow"><span class="gt">10:30a</span><span class="gl">Disc golf</span></div>
+      <div class="grow"><span class="gt">1:15p</span><span class="gl">Balboa Park</span></div>
+      <div class="grow"><span class="gt">2:30p</span><span class="gl">Gelato + lunch</span></div>
+      <div class="grow"><span class="gt">pm</span><span class="gl">Open time</span></div>
+      <div class="grow"><span class="gt">5p</span><span class="gl">Send-off dinner</span></div>
+      <div class="grow"><span class="gt">6:30p</span><span class="gl">Airport</span></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="document.querySelectorAll('.day').forEach(d=>d.open=true)">Expand all</button>
+    <button onclick="document.querySelectorAll('.day').forEach(d=>d.open=false)">Collapse all</button>
+  </div>
+
+  <details class="day" open>
+    <summary>
+      <span><span class="dl">Fri</span> <span class="dt">Arrival</span></span>
+      <span class="dmeta">Jul 31 · lands 8pm</span>
+    </summary>
+    <div class="body">
+      <div class="slot"><div class="when">8:00 PM</div><div class="what">Airport pickup</div><div class="desc">Grab everyone, drop bags at the house, quick settle-in.</div></div>
+      <div class="slot"><div class="when">~8:45 PM</div><div class="what">Dinner at So Saap 🍜 <span class="opt">open till 11pm</span></div><div class="desc">Late kitchen makes it perfect for an 8pm landing — no rush. Great first-night meal to kick things off after the flight.</div></div>
+      <div class="slot"><div class="when">~10:30 PM</div><div class="what">Head home, wind down <span class="opt room">quiet</span></div><div class="desc">Keep it quiet coming in — thin walls at the house. Save the big energy for tomorrow.</div></div>
+    </div>
+  </details>
+
+  <details class="day" open>
+    <summary>
+      <span><span class="dl">Sat</span> <span class="dt">Coast Day</span></span>
+      <span class="dmeta">Aug 1 · coast day + KBBQ</span>
+    </summary>
+    <div class="body">
+      <div class="slot"><div class="when">~6:45 AM</div><div class="what">Light breakfast before the trail ☕ <span class="opt">keep it quick</span></div><div class="desc">Coffee + something easy at the house (or a quick stop en route) — enough fuel for the hike without blowing the early start. Save the big sit-down meal for after.</div></div>
+      <div class="slot anchor"><div class="when">7:30–9:30 AM · ANCHOR</div><div class="what">Torrey Pines hike 🥾</div><div class="desc">Beach Trail + Razor Point / Yucca Point loop — <b>easy, ~2–3 mi, ~1.5–2 hrs</b> at a relaxed pace. Mostly flat clifftop; the only workout is the stair climb back up if you drop to the beach. Little shade, so the early start beats the sun. Confirm reserve access at parks.ca.gov/torreypines first.</div></div>
+      <div class="slot"><div class="when">~11:00 AM</div><div class="what">Torrey Pines Gliderport 🪂 <span class="opt">watch free · fly opt-in</span></div><div class="desc">~10-min drive south from the reserve (2.5 mi — not walkable casually). Winds fill in late morning so you'll actually see paragliders. Watch + Black's Beach overlook is free; tandem flights ~$175–250/person for the willing. <b>No reservations</b> — flights are weather-dependent and first-come/first-serve, so <b>call Saturday morning to check wind conditions</b> before you count on flying.</div></div>
+      <div class="slot anchor"><div class="when">~12:30–2:15 PM · ANCHOR</div><div class="what">DJK Korean BBQ 🍖 — the birthday feast (lunch)</div><div class="desc">Dae Jang Keum, 7905 Engineer Rd, Convoy district (~15–20 min from the Gliderport). Real charcoal AYCE — a long, leisurely grill-your-own meal, your favorite food. Doing it as lunch dodges the rushed early-dinner timing, and AYCE lunch pricing is often easier on the wallet. Reserve for 5–6: (858) 573-2585.</div></div>
+      <div class="slot"><div class="when">~2:30–6:30 PM</div><div class="what">Afternoon rest + reset 😌 <span class="opt">recharge</span></div><div class="desc">Decompress after the dawn start and the big KBBQ lunch — no pre-sunset dinner needed, you'll still be full. Good window to hang at <b>Kate Sessions Memorial Park</b> (PB): grassy hilltop with panoramic Mission Bay + downtown views, ~10–12 min from Sunset Cliffs. Or just head home to nap/shower. Buffer also absorbs any morning runover.</div></div>
+      <div class="slot anchor"><div class="when">~6:45 PM arrive · ANCHOR</div><div class="what">Sunset Cliffs sunset 🌅 <span class="opt">sunset ~7:44</span></div><div class="desc">Navigate to <b>Sunset Cliffs Blvd &amp; Ladera Street</b> (the stairway/overlook) — the classic viewing stretch; <b>Luscomb Point</b> &amp; <b>Osprey Point</b> are the money spots. Parking: small free lots at Ladera St &amp; Cornish Dr or up on PLNU (Lomaland Dr), else street parking on Sunset Cliffs Blvd. Summer Saturday = spots fill 45–60 min before sunset, so arrive by ~6:45. Open Pacific horizon, sandstone cliffs and sea caves — iconic and free.</div></div>
+      <div class="slot"><div class="when">~8:15 PM</div><div class="what">Light dinner after the cliffs 🌮 <span class="opt">keep it light</span></div><div class="desc">By now the KBBQ's worn off enough for a small, casual bite — tacos or something easy in OB / Point Loma on the way home. Nobody needs a big meal.</div></div>
+      <div class="slot"><div class="when">~9:15 PM</div><div class="what">Switch time 🎮 <span class="opt">optional · if there's gas left</span></div><div class="desc">If everyone's still up, fire up Switch Sports volleyball + Tetris. Totally optional after a long day; the main hobby session is Sunday afternoon.</div></div>
+    </div>
+  </details>
+
+  <details class="day" open>
+    <summary>
+      <span><span class="dl">Sun</span> <span class="dt">Volleyball Day + La Jolla</span></span>
+      <span class="dmeta">Aug 2 · hotel night</span>
+    </summary>
+    <div class="body">
+      <div class="slot"><div class="when">~9:00–11:00 AM</div><div class="what">Beach morning: volleyball + ocean swim 🏐🌊 <span class="opt">your routine</span></div><div class="desc">PB or South Mission public courts, first-come/free — play a few games, then cool off in the water. Relaxed weekend pace (you'll probably still hit the sand at 6am by habit; this is the group session).</div></div>
+      <div class="slot"><div class="when">Midday</div><div class="what">Back to the house to freshen up 🚿</div><div class="desc">Shower and reset after the beach. You're home through the afternoon for Switch, then grab your bags when you head to La Jolla (hotel check-in is end of night).</div></div>
+      <div class="slot"><div class="when">~12:30 PM</div><div class="what">Lunch / Hillcrest Farmers Market <span class="opt">free entry</span></div><div class="desc">Hillcrest market runs Sundays till 2pm — 175+ vendors, best street-food grazing in the city. Or a casual lunch elsewhere.</div></div>
+      <div class="slot"><div class="when">~1:30–3:30 PM</div><div class="what">Switch time 🎮 — at the house</div><div class="desc">The main hobby session, and daytime means zero noise worry: Switch Sports volleyball + Tetris. Grab bags for the hotel on your way out.</div></div>
+      <div class="slot"><div class="when">~4:00 PM</div><div class="what">La Jolla Cove &amp; Shores 🐚 <span class="opt">viewing only</span></div><div class="desc">Head up to La Jolla for the rest of the day (bags stay in the car). No tour — just take it in: sea lions and harbor seals on the rocks, tide pools, the clifftop bluffs and Ellen Browning Scripps Park, and a swim/lounge if you feel like it.</div></div>
+      <div class="slot"><div class="when">~6:30 PM</div><div class="what">Dinner in La Jolla village 🌅</div><div class="desc">Walkable from the Cove — catch the sunset (~7:44) from the bluffs, then dinner in the village. Everything's minutes from the hotel; no curfew for your group.</div></div>
+      <div class="slot"><div class="when">Evening</div><div class="what">Optional night out 🌙 <span class="opt">no curfew · pick 1–2</span></div><div class="desc">Your one no-curfew night. All close to the hotel — <b>Mount Soledad</b> for the citylights panorama (10 min, free) · <b>bonfire at La Jolla Shores</b> fire rings (bring s'mores) · <b>village bar-hop</b> or a nightcap at Cafe Japengo · <b>hotel pool/hot tub</b> hang · late <b>dessert run</b> in the village · <b>live music</b> down in PB (~15 min). Keep it to one or two — disc golf's at 10:30am.</div></div>
+      <div class="slot"><div class="when">End of night</div><div class="what">Check into Hyatt Regency La Jolla 🏨</div><div class="desc">Roll in whenever you're done — the hotel's minutes away. Central to everything Monday.</div></div>
+    </div>
+  </details>
+
+  <details class="day" open>
+    <summary>
+      <span><span class="dl">Mon</span> <span class="dt">Birthday at Balboa + Departure</span> 🎂</span>
+      <span class="dmeta">Aug 3 · flight 9pm</span>
+    </summary>
+    <div class="body">
+      <div class="slot"><div class="when">~9:00 AM</div><div class="what">Check out, load the car</div><div class="desc">Hyatt checkout is ~11am, so check out before the round — bags ride with you all day, you won't be back.</div></div>
+      <div class="slot"><div class="when">~10:00 AM</div><div class="what">Grab breakfast to-go 🥐☕ <span class="opt">eat on the course</span></div><div class="desc">Quick pickup on the way to Morley Field — coffee + something handheld to eat while you play.</div></div>
+      <div class="slot anchor"><div class="when">10:30 AM–1:00 PM · ANCHOR</div><div class="what">Disc golf at Morley Field ⛳ — the 4 of you</div><div class="desc">Balboa Park's northeast corner. 2.5 hrs for a relaxed round. Later tee time after the no-curfew night — morning marine layer should be clearing to sun by then, mild ~80°F.</div></div>
+      <div class="slot"><div class="when">~1:15 PM</div><div class="what">Balboa Park 🏛️ <span class="opt">already there</span></div><div class="desc">Two concentrated stops: El Prado / Botanical Building &amp; Lily Pond (the grand promenade) + Spanish Village Art Center (tiled artist courtyard). Free; park at the Organ Pavilion lot.</div></div>
+      <div class="slot"><div class="when">~2:30 PM</div><div class="what">Gelato + late birthday lunch 🍨 — An's, University Heights</div><div class="desc">5 min from Balboa. Monday timing dodges the weekend lines. Pair with a late lunch in North Park.</div></div>
+      <div class="slot"><div class="when">Afternoon</div><div class="what">Open birthday time <span class="opt">flex</span></div><div class="desc">Whatever the day wants — beach, a bank pick, or just decompress. Start packing with buffer.</div></div>
+      <div class="slot"><div class="when">~5:00 PM</div><div class="what">Send-off dinner 🎉</div><div class="desc">Last group meal as the birthday cap.</div></div>
+      <div class="slot anchor"><div class="when">~6:30 PM · ANCHOR</div><div class="what">Head to the airport ✈️</div><div class="desc">~2.5 hrs before the 9pm flight covers bags, security, traffic. SDIA is ~15 min from central.</div></div>
+    </div>
+  </details>
+
+  <h3 class="sec">Idea bank — drop into any open gap</h3>
+  <div class="ideas">
+    <div class="idea"><div class="h">Old Town San Diego</div><div class="d">Historic state park — adobe buildings, Mexican food &amp; margaritas, free to wander. Central; good Monday-afternoon fill.</div><div class="c">FREE entry</div></div>
+    <div class="idea"><div class="h">Coronado Beach + Hotel del</div><div class="d">Wide golden-sand beach and the iconic Victorian hotel. Ferry over from the Embarcadero for the ride.</div><div class="c">FREE beach</div></div>
+    <div class="idea"><div class="h">Cabrillo National Monument</div><div class="d">Point Loma tide pools, historic lighthouse, sweeping bay + ocean views. Near the Saturday sunset area.</div><div class="c">~$20/vehicle</div></div>
+    <div class="idea"><div class="h">Cowles Mountain</div><div class="d">3 mi round-trip, 360° summit views. Parking fills by 8am on weekends.</div><div class="c">FREE</div></div>
+    <div class="idea"><div class="h">Ocean Beach — Newport Ave + pier</div><div class="d">Laid-back beach town: thrift/antique shops, the pier, Dog Beach. Great at golden hour.</div><div class="c">FREE</div></div>
+    <div class="idea"><div class="h">North Park hang</div><div class="d">Breweries, coffee, murals, record shops — right by the Monday gelato stop.</div><div class="c">CHEAP–MOD</div></div>
+  </div>
+
+  <h3 class="sec">From your San Diego list 📌</h3>
+  <div class="ideas">
+    <div class="idea"><div class="h">Birch Aquarium at Scripps</div><div class="d">La Jolla aquarium with ocean-view tanks — the marine life you skipped snorkeling for, minus the cold water. Near your Sunday base.</div><div class="c">TICKETED</div></div>
+    <div class="idea"><div class="h">Mushroom House + Fallen Star</div><div class="d">Quirky La Jolla architecture, plus UCSD's crooked blue rooftop house (Stuart Collection). Free and offbeat, near the hotel.</div><div class="c">FREE</div></div>
+    <div class="idea"><div class="h">Gutter Bar @ Lafayette Hotel</div><div class="d">Free skeeball &amp; foosball, paid bowling, cool decor — made for your Tetris/Switch crew. Central.</div><div class="c">CHEAP–MOD</div></div>
+    <div class="idea"><div class="h">Belmont Park (Mission Beach)</div><div class="d">Beachfront amusement park + arcade and the classic wooden roller coaster.</div><div class="c">PAY-PER-RIDE</div></div>
+    <div class="idea"><div class="h">Law Street Beach yoga (PB)</div><div class="d">Donation-based yoga overlooking the ocean — Sat/Sun ~10am. Pairs with a beach morning.</div><div class="c">DONATION</div></div>
+    <div class="idea"><div class="h">Spruce Street Suspension Bridge</div><div class="d">Quirky, free, quick — a bouncy footbridge over a canyon. Easy local-gem stop.</div><div class="c">FREE</div></div>
+  </div>
+
+  <h3 class="sec">Key details</h3>
+  <div class="contacts">
+    <div class="contact"><div class="h">DJK Korean BBQ (Sat lunch)</div><div class="d">7905 Engineer Rd · (858) 573-2585 · reserve for 5–6 · opens 11am</div></div>
+    <div class="contact"><div class="h">Torrey Pines Reserve (Sat AM)</div><div class="d">Confirm access at parks.ca.gov/torreypines · gate opens 7:15am</div></div>
+    <div class="contact"><div class="h">Hyatt Regency La Jolla (Sun night)</div><div class="d">Golden Triangle · ~15 min to Morley Field &amp; airport</div></div>
+  </div>
+
+  <h3 class="sec">What to bring 🎒</h3>
+  <div class="note" style="background:#f3f7f4; border-color:#d9e6dc; color:#3f5540;">
+    <b>Two pairs of swimwear</b> (one dries while you wear the other) · <b>a hat for sun protection</b> · sunglasses · sandals/flip-flops · shoes with a fair grip (Torrey Pines is an easy hike) · a refillable water bottle · a light jacket for cold, breezy nights.
+  </div>
+
+  <footer>Anchors are locked; everything between them stays movable to develop naturally. 🎈 Happy birthday, Ramon!</footer>
+</div>
+</body>
+</html>
