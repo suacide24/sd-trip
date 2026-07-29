@@ -5,85 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ramon's SD Birthday Weekend</title>
 <style>
-:root { color-scheme: light; }
+:root {
+  color-scheme: light;
+  --ink:#241f1a; --muted:#7a7268; --cream:#fbf6ee; --card:#ffffff; --line:#ece4d6;
+  --coral:#e0663c; --amber:#e6982f; --teal:#2b8a86; --ocean:#2f74a6; --violet:#7856c0;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: #f6f5f1; color: #23201b; line-height: 1.5;
-  padding: 22px 14px 60px;
+  color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1100px 420px at 50% -140px, #ffe6cd 0%, rgba(255,230,205,0) 68%),
+    linear-gradient(180deg, #fbf6ee 0%, #f6f2e8 100%);
+  background-attachment: fixed;
+  padding: 20px 14px 64px;
 }
-.wrap { max-width: 780px; margin: 0 auto; }
-header.top { text-align: center; margin-bottom: 6px; }
-header.top h1 { font-size: 25px; letter-spacing: -0.4px; }
-header.top .sub { color: #7a736a; font-size: 13.5px; margin-top: 4px; }
-.legend { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 15px 0 8px; }
-.tag { font-size: 11.5px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-.t-anchor { background: #e9dfff; color: #5b3fa0; }
-.t-friends { background: #d9edff; color: #1f6aa8; }
-.t-room { background: #ffe6d1; color: #b5620d; }
-.t-quiet { background: #e2e8e0; color: #4a5a48; }
-.legend .tag::before { content: "\25CF  "; }
-.controls { text-align:center; margin: 8px 0 18px; }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+/* Hero */
+header.top {
+  position: relative; text-align: center; overflow: hidden; color:#fff;
+  border-radius: 20px; padding: 32px 22px 28px; margin-bottom: 22px;
+  background:
+    radial-gradient(560px 200px at 80% -50px, rgba(255,255,255,0.30), rgba(255,255,255,0) 60%),
+    linear-gradient(115deg, #2f74a6 0%, #6a5aa8 33%, #d0623f 73%, #e6982f 100%);
+  box-shadow: 0 16px 36px -16px rgba(60,45,70,0.55);
+}
+header.top h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 12px rgba(0,0,0,0.20); }
+header.top .sub { color: rgba(255,255,255,0.94); font-size: 13.5px; margin-top: 6px; letter-spacing: 0.3px; font-weight: 500; }
+
+.controls { text-align:center; margin: 4px 0 20px; }
 .controls button {
-  font-size: 12px; font-weight:600; color:#6b5f49; background:#fff;
-  border:1px solid #e4ddd0; border-radius: 8px; padding: 5px 12px; cursor:pointer; margin:0 3px;
+  font-size: 12px; font-weight:700; color:#7a5a34; background:#fff;
+  border:1px solid #ecdcc4; border-radius: 999px; padding: 6px 15px; cursor:pointer; margin:0 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: all .15s ease;
 }
-.controls button:hover { background:#f3eee4; }
-.glance { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px 0 22px; }
-.gcol { background:#fff; border:1px solid #ece7df; border-radius:12px; padding:12px 13px 10px; }
-.gcol h4 { font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px; color:#8a6a1f; margin-bottom:8px; }
-.grow { display:flex; gap:8px; font-size:12.5px; padding:2px 0; }
-.grow .gt { color:#a2531b; font-weight:700; min-width:46px; flex-shrink:0; }
+.controls button:hover { background:#fff4e6; border-color:#e2c199; transform: translateY(-1px); }
+
+/* Section heading */
+h3.sec {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color:#9a8b76;
+  margin: 28px 0 12px; display:flex; align-items:center; gap:9px; font-weight:800;
+}
+h3.sec::before { content:""; width:22px; height:3px; border-radius:3px; background: linear-gradient(90deg, var(--coral), var(--amber)); }
+
+/* At a glance */
+.glance { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:0 0 8px; }
+.gcol {
+  background: var(--card); border:1px solid var(--line); border-radius:13px; padding:0 10px 10px;
+  box-shadow: 0 6px 16px -12px rgba(40,30,20,0.35); overflow:hidden;
+}
+.gcol h4 {
+  font-size:9.5px; text-transform:uppercase; letter-spacing:0.3px; color:#fff; font-weight:800;
+  margin:0 -10px 8px; padding:8px 10px;
+}
+.glance .gcol:nth-child(1) h4 { background: linear-gradient(90deg,#d0623f,#e6982f); }
+.glance .gcol:nth-child(2) h4 { background: linear-gradient(90deg,#2f74a6,#2b8a86); }
+.glance .gcol:nth-child(3) h4 { background: linear-gradient(90deg,#7856c0,#a15fb0); }
+.grow { display:flex; gap:5px; font-size:11px; padding:2px 0; }
+.grow .gt { color:#b06a30; font-weight:800; min-width:40px; flex-shrink:0; }
 .grow .gl { color:#4a463f; }
-@media (max-width:560px){ .glance{ grid-template-columns:1fr; } }
+
+/* Day cards */
 .day {
-  background: #fff; border: 1px solid #ece7df; border-radius: 14px;
-  margin-bottom: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  --accent:#b98a3a;
+  background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+  border-radius: 16px; margin-bottom: 14px; overflow: hidden;
+  box-shadow: 0 10px 24px -18px rgba(40,30,20,0.5);
 }
+.day:nth-of-type(1) { --accent:#2b8a86; }
+.day:nth-of-type(2) { --accent:#e0663c; }
+.day:nth-of-type(3) { --accent:#2f74a6; }
+.day:nth-of-type(4) { --accent:#7856c0; }
 .day > summary {
   list-style: none; cursor: pointer; padding: 15px 18px;
-  display: flex; align-items: baseline; gap: 12px;
+  display: flex; align-items: center; gap: 12px;
 }
 .day > summary::-webkit-details-marker { display: none; }
 .day > summary::before {
-  content: "\203A"; font-size: 21px; color: #b3a89a;
-  transition: transform 0.15s ease; line-height: 1;
+  content: "\203A"; font-size: 22px; color: var(--accent); font-weight:700;
+  transition: transform 0.18s ease; line-height: 1;
 }
 .day[open] > summary::before { transform: rotate(90deg); }
-.day .dl { font-size: 11.5px; font-weight: 700; color: #9a8f80; text-transform: uppercase; letter-spacing: 0.6px; }
-.day .dt { font-size: 17.5px; font-weight: 700; }
-.day .dmeta { font-size: 12.5px; color: #8a8172; margin-left: auto; text-align: right; }
-.day .body { padding: 0 18px 16px 18px; }
-.slot { border-left: 3px solid #e6dccb; padding: 7px 0 7px 14px; margin: 3px 0; }
-.slot .when { font-size: 11.5px; font-weight: 700; color: #a2531b; letter-spacing:0.2px; }
-.slot .what { font-weight: 650; margin: 1px 0 2px; font-size: 15px; }
+.day .dl { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.8px; }
+.day .dt { font-size: 18px; font-weight: 800; letter-spacing:-0.2px; }
+.day .dmeta { font-size: 12px; color: #8a8172; margin-left: auto; text-align: right; font-weight:600; }
+.day .body { padding: 2px 18px 16px 20px; }
+
+/* Timeline slots */
+.slot { position: relative; border-left: 2px solid #eaddc9; padding: 8px 0 8px 18px; margin: 2px 0; }
+.slot::before {
+  content:""; position:absolute; left:-6px; top:13px; width:10px; height:10px; border-radius:50%;
+  background:#fff; border:2px solid #d8c9b1;
+}
+.slot .when { font-size: 11px; font-weight: 800; color: #b06a30; letter-spacing:0.3px; text-transform:uppercase; }
+.slot .what { font-weight: 700; margin: 1px 0 3px; font-size: 15px; }
 .slot .desc { font-size: 13.5px; color: #5f584d; }
-.slot.anchor { border-left-color: #a884f5; }
-.slot.anchor .when { color: #6b46c1; }
+.slot.anchor { border-left-color: var(--accent); background: linear-gradient(90deg, rgba(0,0,0,0.02), transparent 42%); border-radius:0 8px 8px 0; }
+.slot.anchor::before { background: var(--accent); border-color:#fff; box-shadow:0 0 0 2px var(--accent); }
+.slot.anchor .when { color: var(--accent); }
+
+/* Pills */
 .opt {
-  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
-  color: #8a8172; background:#f0ece3; padding: 1px 7px; border-radius: 5px;
-  margin-left: 6px; vertical-align: middle;
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
+  color: #8a7a5f; background:#f3ece0; padding: 2px 8px; border-radius: 999px;
+  margin-left: 6px; vertical-align: middle; white-space:nowrap;
 }
 .opt.room { background:#ffe6d1; color:#b5620d; }
-.opt.anch { background:#e9dfff; color:#6b46c1; }
+.opt.anch { background:#ece3ff; color:#6b46c1; }
+
+/* Callout */
 .note {
-  background: #fbf7ef; border: 1px solid #f0e6d2; border-radius: 10px;
-  padding: 11px 14px; font-size: 13px; color: #6b5f49; margin: 16px 0;
+  background: linear-gradient(180deg,#fffaf1,#fdf5e6); border: 1px solid #f1e4c9; border-left:4px solid var(--amber);
+  border-radius: 12px; padding: 13px 16px; font-size: 13px; color: #6b5f49; margin: 16px 0;
+  box-shadow: 0 6px 16px -14px rgba(120,90,20,0.5);
 }
-.note b { color: #8a6a1f; }
-h3.sec { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.7px; color: #9a8f80; margin: 24px 0 10px; }
-.ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.idea { background:#fff; border:1px solid #ece7df; border-radius:10px; padding:10px 12px; }
-.idea .h { font-weight: 700; font-size: 13.5px; }
-.idea .d { font-size: 12px; color:#6f675b; margin-top:2px; }
-.idea .c { font-size:10.5px; color:#2e8b57; font-weight:700; margin-top:5px; }
-.contacts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-.contact { background:#fff; border:1px solid #ece7df; border-radius:10px; padding:10px 12px; font-size:12.5px; }
-.contact .h { font-weight:700; }
-.contact .d { color:#6f675b; margin-top:2px; }
-footer { text-align:center; font-size:12px; color:#a49a8b; margin-top:26px; }
-@media (max-width: 560px){ .ideas, .contacts{ grid-template-columns:1fr; } .day .dmeta{ display:none; } }
+.note b { color: #9a6f1c; }
+
+/* Idea + contact cards */
+.ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 9px; }
+.idea {
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px;
+  box-shadow: 0 6px 16px -14px rgba(40,30,20,0.4); transition: transform .15s ease, box-shadow .15s ease;
+}
+.idea:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -14px rgba(40,30,20,0.5); }
+.idea .h { font-weight: 800; font-size: 12.5px; }
+.idea .d { font-size: 11.5px; color:#6f675b; margin-top:2px; line-height:1.4; }
+.idea .c {
+  display:inline-block; font-size:9.5px; color:#1f7a52; font-weight:800; margin-top:7px;
+  background:#e5f5ec; padding:2px 8px; border-radius:999px; letter-spacing:0.3px;
+}
+
+footer {
+  text-align:center; font-size:12.5px; color:#9a8b76; margin-top:30px; padding-top:18px;
+  border-top:1px solid #ece3d3; font-weight:600;
+}
+@media (max-width: 600px){
+  .day .dmeta{ display:none; }
+  header.top h1{ font-size:25px; }
+}
 </style>
 </head>
 <body>
@@ -196,7 +256,7 @@ footer { text-align:center; font-size:12px; color:#a49a8b; margin-top:26px; }
     </div>
   </details>
 
-  <h3 class="sec">Idea bank — drop into any open gap</h3>
+  <h3 class="sec">Idea bank — open-gap options + your SD picks</h3>
   <div class="ideas">
     <div class="idea"><div class="h">Old Town San Diego</div><div class="d">Historic state park — adobe buildings, Mexican food &amp; margaritas, free to wander. Central; good Monday-afternoon fill.</div><div class="c">FREE entry</div></div>
     <div class="idea"><div class="h">Coronado Beach + Hotel del</div><div class="d">Wide golden-sand beach and the iconic Victorian hotel. Ferry over from the Embarcadero for the ride.</div><div class="c">FREE beach</div></div>
@@ -204,23 +264,12 @@ footer { text-align:center; font-size:12px; color:#a49a8b; margin-top:26px; }
     <div class="idea"><div class="h">Cowles Mountain</div><div class="d">3 mi round-trip, 360° summit views. Parking fills by 8am on weekends.</div><div class="c">FREE</div></div>
     <div class="idea"><div class="h">Ocean Beach — Newport Ave + pier</div><div class="d">Laid-back beach town: thrift/antique shops, the pier, Dog Beach. Great at golden hour.</div><div class="c">FREE</div></div>
     <div class="idea"><div class="h">North Park hang</div><div class="d">Breweries, coffee, murals, record shops — right by the Monday gelato stop.</div><div class="c">CHEAP–MOD</div></div>
-  </div>
-
-  <h3 class="sec">From your San Diego list 📌</h3>
-  <div class="ideas">
     <div class="idea"><div class="h">Birch Aquarium at Scripps</div><div class="d">La Jolla aquarium with ocean-view tanks — the marine life you skipped snorkeling for, minus the cold water. Near your Sunday base.</div><div class="c">TICKETED</div></div>
     <div class="idea"><div class="h">Mushroom House + Fallen Star</div><div class="d">Quirky La Jolla architecture, plus UCSD's crooked blue rooftop house (Stuart Collection). Free and offbeat, near the hotel.</div><div class="c">FREE</div></div>
     <div class="idea"><div class="h">Gutter Bar @ Lafayette Hotel</div><div class="d">Free skeeball &amp; foosball, paid bowling, cool decor — made for your Tetris/Switch crew. Central.</div><div class="c">CHEAP–MOD</div></div>
     <div class="idea"><div class="h">Belmont Park (Mission Beach)</div><div class="d">Beachfront amusement park + arcade and the classic wooden roller coaster.</div><div class="c">PAY-PER-RIDE</div></div>
     <div class="idea"><div class="h">Law Street Beach yoga (PB)</div><div class="d">Donation-based yoga overlooking the ocean — Sat/Sun ~10am. Pairs with a beach morning.</div><div class="c">DONATION</div></div>
     <div class="idea"><div class="h">Spruce Street Suspension Bridge</div><div class="d">Quirky, free, quick — a bouncy footbridge over a canyon. Easy local-gem stop.</div><div class="c">FREE</div></div>
-  </div>
-
-  <h3 class="sec">Key details</h3>
-  <div class="contacts">
-    <div class="contact"><div class="h">DJK Korean BBQ (Sat lunch)</div><div class="d">7905 Engineer Rd · (858) 573-2585 · reserve for 5–6 · opens 11am</div></div>
-    <div class="contact"><div class="h">Torrey Pines Reserve (Sat AM)</div><div class="d">Confirm access at parks.ca.gov/torreypines · gate opens 7:15am</div></div>
-    <div class="contact"><div class="h">Hyatt Regency La Jolla (Sun night)</div><div class="d">Golden Triangle · ~15 min to Morley Field &amp; airport</div></div>
   </div>
 
   <h3 class="sec">What to bring 🎒</h3>
