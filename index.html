@@ -144,9 +144,37 @@ footer {
   .day .dmeta{ display:none; }
   header.top h1{ font-size:25px; }
 }
+/* Password gate */
+#gate {
+  position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: linear-gradient(115deg,#2f74a6 0%,#6a5aa8 34%,#d0623f 74%,#e6982f 100%);
+}
+.gate-card {
+  background:#fff; border-radius:18px; padding:30px 26px; max-width:340px; width:100%; text-align:center;
+  box-shadow:0 22px 55px -20px rgba(20,15,30,0.6); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+.gate-emoji { font-size:34px; }
+.gate-title { font-size:20px; font-weight:800; margin-top:6px; color:#241f1a; }
+.gate-sub { font-size:13px; color:#7a7268; margin:6px 0 16px; }
+#gate-input { width:100%; padding:11px 13px; border:1px solid #e0d8c9; border-radius:10px; font-size:15px; outline:none; }
+#gate-input:focus { border-color:#e0663c; }
+#gate-btn { margin-top:12px; width:100%; padding:11px; border:none; border-radius:10px; cursor:pointer;
+  font-size:14px; font-weight:800; color:#fff; background:linear-gradient(90deg,#d0623f,#e6982f); }
+#gate-err { color:#c0392b; font-size:12.5px; margin-top:10px; min-height:16px; font-weight:700; }
+body.locked { overflow:hidden; }
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-emoji">🔒</div>
+    <div class="gate-title">🌴 Ramon's SD Trip</div>
+    <div class="gate-sub">Enter the password to view the itinerary</div>
+    <input id="gate-input" type="password" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <button id="gate-btn">Enter</button>
+    <div id="gate-err"></div>
+  </div>
+</div>
 <div class="wrap">
   <header class="top">
     <h1>🌴 Ramon's Birthday Weekend</h1>
@@ -162,19 +190,19 @@ footer {
       <div class="grow"><span class="gt">11a</span><span class="gl">Gliderport</span></div>
       <div class="grow"><span class="gt">12:30p</span><span class="gl">DJK KBBQ (lunch)</span></div>
       <div class="grow"><span class="gt">2:30p</span><span class="gl">Kate Sessions / rest</span></div>
-      <div class="grow"><span class="gt">6:45p</span><span class="gl">Sunset Cliffs</span></div>
+      <div class="grow"><span class="gt">7p</span><span class="gl">Sunset (Law St/Cliffs)</span></div>
       <div class="grow"><span class="gt">8:15p</span><span class="gl">Light dinner</span></div>
-      <div class="grow"><span class="gt">9:15p</span><span class="gl">Switch (opt)</span></div>
+      <div class="grow"><span class="gt">9:15p</span><span class="gl">Airbnb check-in</span></div>
     </div>
     <div class="gcol">
       <h4>Sun · Volleyball + La Jolla</h4>
-      <div class="grow"><span class="gt">9a</span><span class="gl">Volleyball + swim</span></div>
-      <div class="grow"><span class="gt">1p</span><span class="gl">Lunch / market</span></div>
-      <div class="grow"><span class="gt">2p</span><span class="gl">Switch time</span></div>
+      <div class="grow"><span class="gt">8a</span><span class="gl">Volleyball + swim</span></div>
+      <div class="grow"><span class="gt">12:30p</span><span class="gl">Lunch / market</span></div>
+      <div class="grow"><span class="gt">1:30p</span><span class="gl">Switch time</span></div>
       <div class="grow"><span class="gt">4p</span><span class="gl">La Jolla Cove</span></div>
-      <div class="grow"><span class="gt">6:30p</span><span class="gl">Sunset + dinner</span></div>
+      <div class="grow"><span class="gt">6:30p</span><span class="gl">Convoy dinner</span></div>
       <div class="grow"><span class="gt">eve</span><span class="gl">Night out (opt)</span></div>
-      <div class="grow"><span class="gt">late</span><span class="gl">Hotel check-in</span></div>
+      <div class="grow"><span class="gt">late</span><span class="gl">Back to Airbnb</span></div>
     </div>
     <div class="gcol">
       <h4>Mon · Birthday + Departure</h4>
@@ -191,6 +219,14 @@ footer {
   <div class="controls">
     <button onclick="document.querySelectorAll('.day').forEach(d=>d.open=true)">Expand all</button>
     <button onclick="document.querySelectorAll('.day').forEach(d=>d.open=false)">Collapse all</button>
+  </div>
+
+  <h3 class="sec">🏠 Where we're staying · Sat + Sun nights</h3>
+  <div class="note" style="background:#eef4fb; border-color:#d3e2f0; border-left-color:#2f74a6; color:#31424f;">
+    <b>2BR apartment</b> · Mika &amp; Millie Rentals · <b>4646 Home Avenue #7, San Diego 92105</b> (City Heights).<br><br>
+    Check-in <b>Sat Aug 1, after 3 PM</b> · checkout <b>Mon Aug 3, by 11 AM</b> · self check-in via <b>keypad</b>.<br><br>
+    Parking · kitchen · AC · laundry · sleeps 4. Central location — ~5–10 min to Balboa Park / Morley Field and the gelato stop, ~15 min to the airport.<br><br>
+    <b>Wi-Fi:</b> connect to any <b>HOME-*</b> network · password <b>6196340918</b>. <b>Self check-in</b> by keypad (door code is in the Airbnb app).
   </div>
 
   <details class="day" open>
@@ -215,27 +251,27 @@ footer {
       <div class="slot anchor"><div class="when">7:30–9:30 AM · ANCHOR</div><div class="what">Torrey Pines hike 🥾</div><div class="desc">Beach Trail + Razor Point / Yucca Point loop — <b>easy, ~2–3 mi, ~1.5–2 hrs</b> at a relaxed pace. Mostly flat clifftop; the only workout is the stair climb back up if you drop to the beach. Little shade, so the early start beats the sun. Confirm reserve access at parks.ca.gov/torreypines first.</div></div>
       <div class="slot"><div class="when">~11:00 AM</div><div class="what">Torrey Pines Gliderport 🪂 <span class="opt">watch free · fly opt-in</span></div><div class="desc">~10-min drive south from the reserve (2.5 mi — not walkable casually). Winds fill in late morning so you'll actually see paragliders. Watch + Black's Beach overlook is free; tandem flights ~$175–250/person for the willing. <b>No reservations</b> — flights are weather-dependent and first-come/first-serve, so <b>call Saturday morning to check wind conditions</b> before you count on flying.</div></div>
       <div class="slot anchor"><div class="when">~12:30–2:15 PM · ANCHOR</div><div class="what">DJK Korean BBQ 🍖 — the birthday feast (lunch)</div><div class="desc">Dae Jang Keum, 7905 Engineer Rd, Convoy district (~15–20 min from the Gliderport). Real charcoal AYCE — a long, leisurely grill-your-own meal, your favorite food. Doing it as lunch dodges the rushed early-dinner timing, and AYCE lunch pricing is often easier on the wallet. Reserve for 5–6: (858) 573-2585.</div></div>
-      <div class="slot"><div class="when">~2:30–6:30 PM</div><div class="what">Afternoon rest + reset 😌 <span class="opt">recharge</span></div><div class="desc">Decompress after the dawn start and the big KBBQ lunch — no pre-sunset dinner needed, you'll still be full. Good window to hang at <b>Kate Sessions Memorial Park</b> (PB): grassy hilltop with panoramic Mission Bay + downtown views, ~10–12 min from Sunset Cliffs. Or just head home to nap/shower. Buffer also absorbs any morning runover.</div></div>
-      <div class="slot anchor"><div class="when">~6:45 PM arrive · ANCHOR</div><div class="what">Sunset Cliffs sunset 🌅 <span class="opt">sunset ~7:44</span></div><div class="desc">Navigate to <b>Sunset Cliffs Blvd &amp; Ladera Street</b> (the stairway/overlook) — the classic viewing stretch; <b>Luscomb Point</b> &amp; <b>Osprey Point</b> are the money spots. Parking: small free lots at Ladera St &amp; Cornish Dr or up on PLNU (Lomaland Dr), else street parking on Sunset Cliffs Blvd. Summer Saturday = spots fill 45–60 min before sunset, so arrive by ~6:45. Open Pacific horizon, sandstone cliffs and sea caves — iconic and free.</div></div>
-      <div class="slot"><div class="when">~8:15 PM</div><div class="what">Light dinner after the cliffs 🌮 <span class="opt">keep it light</span></div><div class="desc">By now the KBBQ's worn off enough for a small, casual bite — tacos or something easy in OB / Point Loma on the way home. Nobody needs a big meal.</div></div>
-      <div class="slot"><div class="when">~9:15 PM</div><div class="what">Switch time 🎮 <span class="opt">optional · if there's gas left</span></div><div class="desc">If everyone's still up, fire up Switch Sports volleyball + Tetris. Totally optional after a long day; the main hobby session is Sunday afternoon.</div></div>
+      <div class="slot"><div class="when">~2:30–6:30 PM</div><div class="what">Afternoon rest + reset 😌 <span class="opt">recharge</span></div><div class="desc">Decompress after the dawn start and the big KBBQ lunch — no pre-sunset dinner needed, you'll still be full. Good window to hang at <b>Kate Sessions Memorial Park</b> (PB): grassy hilltop with panoramic Mission Bay + downtown views, right by Law Street Beach (~12 min to Sunset Cliffs if you go that way). Or head home to nap/shower — and <b>grab your bags for the Airbnb</b> while you're there. Buffer also absorbs any morning runover.</div></div>
+      <div class="slot anchor"><div class="when">~7:00 PM · ANCHOR</div><div class="what">Sunset 🌅 — Law Street or Sunset Cliffs <span class="opt">pick the vibe · ~7:44</span></div><div class="desc">Decide day-of based on the mood:<br>• <b>Law Street Beach (PB)</b> — mellow beach-town golden hour, minutes from Kate Sessions, steps from Garnet Ave food + bars. Easy &amp; food-rich.<br>• <b>Sunset Cliffs (Point Loma)</b> — more dramatic: sandstone bluffs + sea caves, the "epic" photo. ~15–20 min drive; food's over in OB.<br>Either way, arrive ~7pm — summer-Saturday parking fills fast.</div></div>
+      <div class="slot"><div class="when">~8:15 PM</div><div class="what">Light dinner near the sunset 🌮 <span class="opt">keep it light</span></div><div class="desc">If Law Street: walk to Garnet Ave / the boardwalk (tons of tacos + bars). If the cliffs: a casual bite in OB on the way home. Small meal after the big KBBQ lunch.</div></div>
+      <div class="slot"><div class="when">~9:15 PM</div><div class="what">Check into the Airbnb 🏠 <span class="opt">self check-in</span></div><div class="desc">Head to 4646 Home Ave (City Heights) — self check-in by keypad, whenever you roll in. Optional Switch (Switch Sports + Tetris) if anyone's still got gas; the main hobby session is Sunday afternoon.</div></div>
     </div>
   </details>
 
   <details class="day" open>
     <summary>
       <span><span class="dl">Sun</span> <span class="dt">Volleyball Day + La Jolla</span></span>
-      <span class="dmeta">Aug 2 · hotel night</span>
+      <span class="dmeta">Aug 2 · Airbnb night</span>
     </summary>
     <div class="body">
-      <div class="slot"><div class="when">~9:00 AM–12:00 PM</div><div class="what">Beach morning: volleyball + ocean swim 🏐🌊 <span class="opt">your routine</span></div><div class="desc">PB or South Mission public courts, first-come/free — play a few games, then cool off in the water. Relaxed weekend pace (you'll probably still hit the sand at 6am by habit; this is the group session).</div></div>
-      <div class="slot"><div class="when">Midday</div><div class="what">Back to the house to freshen up 🚿</div><div class="desc">Shower and reset after the beach. You're home through the afternoon for Switch, then grab your bags when you head to La Jolla (hotel check-in is end of night).</div></div>
-      <div class="slot"><div class="when">~1:00 PM</div><div class="what">Lunch / Hillcrest Farmers Market <span class="opt">free entry</span></div><div class="desc">Hillcrest market runs Sundays till 2pm — 175+ vendors, best street-food grazing in the city. Or a casual lunch elsewhere.</div></div>
-      <div class="slot"><div class="when">~2:00–3:30 PM</div><div class="what">Switch time 🎮 — at the house</div><div class="desc">The main hobby session, and daytime means zero noise worry: Switch Sports volleyball + Tetris. Grab bags for the hotel on your way out.</div></div>
-      <div class="slot"><div class="when">~4:00 PM</div><div class="what">La Jolla Cove &amp; Shores 🐚 <span class="opt">viewing only</span></div><div class="desc">Head up to La Jolla for the rest of the day (bags stay in the car). No tour — just take it in: sea lions and harbor seals on the rocks, tide pools, the clifftop bluffs and Ellen Browning Scripps Park, and a swim/lounge if you feel like it.</div></div>
-      <div class="slot"><div class="when">~6:30 PM</div><div class="what">Dinner in La Jolla village 🌅</div><div class="desc">Walkable from the Cove — catch the sunset (~7:44) from the bluffs, then dinner in the village. Everything's minutes from the hotel; no curfew for your group.</div></div>
-      <div class="slot"><div class="when">Evening</div><div class="what">Optional night out 🌙 <span class="opt">no curfew · pick 1–2</span></div><div class="desc">Your one no-curfew night. All close to the hotel — <b>Mount Soledad</b> for the citylights panorama (10 min, free) · <b>bonfire at La Jolla Shores</b> fire rings (bring s'mores) · <b>village bar-hop</b> or a nightcap at Cafe Japengo · <b>hotel pool/hot tub</b> hang · late <b>dessert run</b> in the village · <b>live music</b> down in PB (~15 min). Keep it to one or two — disc golf's at 10:30am.</div></div>
-      <div class="slot"><div class="when">End of night</div><div class="what">Check into Hyatt Regency La Jolla 🏨</div><div class="desc">Roll in whenever you're done — the hotel's minutes away. Central to everything Monday.</div></div>
+      <div class="slot"><div class="when">~8:00–11:00 AM</div><div class="what">Beach morning: volleyball + ocean swim 🏐🌊 <span class="opt">your routine</span></div><div class="desc">PB or South Mission public courts, first-come/free — play a few games, then cool off in the water. Relaxed weekend pace (you'll probably still hit the sand at 6am by habit; this is the group session).</div></div>
+      <div class="slot"><div class="when">Midday</div><div class="what">Back to the Airbnb to freshen up 🚿</div><div class="desc">Shower and reset after the beach at Home Ave. You're based here through the afternoon for Switch before heading up to La Jolla.</div></div>
+      <div class="slot"><div class="when">~12:30 PM</div><div class="what">Lunch / Hillcrest Farmers Market <span class="opt">free entry</span></div><div class="desc">Hillcrest market runs Sundays till 2pm — 175+ vendors, best street-food grazing in the city. Or a casual lunch elsewhere.</div></div>
+      <div class="slot"><div class="when">~1:30–3:30 PM</div><div class="what">Switch time 🎮 — at the Airbnb</div><div class="desc">The main hobby session: Switch Sports volleyball + Tetris at Home Ave. Then head up to La Jolla for the afternoon.</div></div>
+      <div class="slot"><div class="when">~4:00 PM</div><div class="what">La Jolla Cove &amp; Shores 🐚 <span class="opt">viewing only</span></div><div class="desc">Head up to La Jolla (~20 min). No tour — just take it in: sea lions and harbor seals on the rocks, tide pools, the clifftop bluffs and Ellen Browning Scripps Park, and a swim/lounge if you feel like it.</div></div>
+      <div class="slot"><div class="when">~6:30 PM</div><div class="what">Dinner in Convoy 🍜 — Asian food</div><div class="desc">Head to the Convoy district (Kearny Mesa, ~15 min from La Jolla) for the city's best Asian eats — Korean, Chinese, Japanese, Thai, hot pot, dumplings, boba. ~10 min back to the Airbnb after. (Or linger at the Cove for the ~7:44 sunset first and do a later Convoy dinner.)</div></div>
+      <div class="slot"><div class="when">Evening</div><div class="what">Optional night out 🌙 <span class="opt">no curfew · pick 1–2</span></div><div class="desc">Your one no-curfew night — <b>Mount Soledad</b> for the 360° city-lights panorama (you'll be in La Jolla anyway; catch it at dusk near the Cove) · <b>North Park</b> bars &amp; breweries (~5 min from the Airbnb) · <b>Gutter Bar @ Lafayette Hotel</b> for skeeball/bowling · a <b>boba or dessert run</b> in Convoy · or just chill at the Airbnb (kitchen, AC, laundry). Keep it to one or two — disc golf's at 10:30am.</div></div>
+      <div class="slot"><div class="when">End of night</div><div class="what">Back to the Airbnb 🏠</div><div class="desc">Wind down at Home Ave — keep it earlier-ish so Monday's disc golf start isn't rough. You're ~7 min from Morley Field.</div></div>
     </div>
   </details>
 
@@ -245,7 +281,7 @@ footer {
       <span class="dmeta">Aug 3 · flight 9pm</span>
     </summary>
     <div class="body">
-      <div class="slot"><div class="when">~9:00 AM</div><div class="what">Check out, load the car</div><div class="desc">Hyatt checkout is ~11am, so check out before the round — bags ride with you all day, you won't be back.</div></div>
+      <div class="slot"><div class="when">~9:30 AM</div><div class="what">Check out of the Airbnb, load the car</div><div class="desc">Airbnb checkout is 11am — check out before the round; bags ride with you all day, you won't be back. Morley Field is ~7 min away.</div></div>
       <div class="slot"><div class="when">~10:00 AM</div><div class="what">Grab breakfast to-go 🥐☕ <span class="opt">eat on the course</span></div><div class="desc">Quick pickup on the way to Morley Field — coffee + something handheld to eat while you play.</div></div>
       <div class="slot anchor"><div class="when">10:30 AM–1:00 PM · ANCHOR</div><div class="what">Disc golf at Morley Field ⛳ — the 4 of you</div><div class="desc">Balboa Park's northeast corner. 2.5 hrs for a relaxed round. Later tee time after the no-curfew night — morning marine layer should be clearing to sun by then, mild ~80°F.</div></div>
       <div class="slot"><div class="when">~1:15 PM</div><div class="what">Balboa Park 🏛️ <span class="opt">already there</span></div><div class="desc">Two concentrated stops: El Prado / Botanical Building &amp; Lily Pond (the grand promenade) + Spanish Village Art Center (tiled artist courtyard). Free; park at the Organ Pavilion lot.</div></div>
@@ -279,5 +315,27 @@ footer {
 
   <footer>Anchors are locked; everything between them stays movable to develop naturally. 🎈 Happy birthday, Ramon!</footer>
 </div>
+<script>
+(function(){
+  var PW = "tetrets";
+  var gate = document.getElementById('gate');
+  var input = document.getElementById('gate-input');
+  var btn = document.getElementById('gate-btn');
+  var err = document.getElementById('gate-err');
+  function tryUnlock(){
+    if(input.value.trim().toLowerCase() === PW){
+      gate.parentNode.removeChild(gate);
+      document.body.classList.remove('locked');
+    } else {
+      err.textContent = 'Incorrect password';
+      input.value = '';
+      input.focus();
+    }
+  }
+  btn.addEventListener('click', tryUnlock);
+  input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ tryUnlock(); } });
+  input.focus();
+})();
+</script>
 </body>
 </html>
